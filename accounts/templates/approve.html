@@ -1,0 +1,16 @@
+{% extends 'base_dashboard.html' %}
+{% block content %}
+
+<h3>Approve Employees</h3>
+
+{% for p in users %}
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="id" value="{{ p.id }}">
+  {{ p.user.username }}
+  <button class="btn btn-sm btn-success">Approve</button>
+</form>
+<hr>
+{% endfor %}
+
+{% endblock %}
